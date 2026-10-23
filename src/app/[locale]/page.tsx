@@ -1,4 +1,4 @@
-import { setRequestLocale } from 'next-intl/server';
+import { setRequestLocale, getMessages } from 'next-intl/server';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import BasicInfo from '@/components/BasicInfo';
@@ -18,6 +18,7 @@ import Reviews from '@/components/Reviews';
 import FAQSection from '@/components/FAQSection';
 import SourcesSection from '@/components/SourcesSection';
 import Footer from '@/components/Footer';
+import { buildHomeLd } from '@/lib/site';
 
 export default async function HomePage({
   params,
@@ -27,8 +28,15 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const messages = (await getMessages()) as any;
+  const homeLd = buildHomeLd(messages, locale);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeLd) }}
+      />
       <Header />
       <main>
         <Hero />

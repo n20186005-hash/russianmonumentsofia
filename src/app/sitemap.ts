@@ -1,34 +1,46 @@
 import { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
+import { TOPIC_SLUGS } from '@/lib/topics';
+import { BASE_URL } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://russianmonumentsofia.com';
+  const baseUrl = BASE_URL;
   // Fixed build date to avoid drift between builds
-  const lastModified = new Date('2026-08-31');
-
-  const pages = [''];
+  const lastModified = new Date('2026-10-23');
 
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of routing.locales) {
-    for (const page of pages) {
-      const url = `${baseUrl}/${locale}${page}`;
-
-      const languages: Record<string, string> = {
-        bg: `${baseUrl}/bg${page}`,
-        en: `${baseUrl}/en${page}`,
-        zh: `${baseUrl}/zh${page}`,
-        'x-default': `${baseUrl}/bg${page}`,
-      };
-
-      entries.push({
-        url,
-        lastModified,
-        changeFrequency: page === '' ? 'monthly' : 'yearly',
-        priority: page === '' ? 1 : 0.5,
-        alternates: {
-          languages,
+    // Homepage
+    entries.push({
+      url: `${baseUrl}/${locale}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 1,
+      alternates: {
+        languages: {
+          bg: `${baseUrl}/bg`,
+          en: `${baseUrl}/en`,
+          zh: `${baseUrl}/zh`,
+          'x-default': `${baseUrl}/bg`,
         },
+      },
+    });
+
+    // Topic / guide pages (40 per content language)
+    for (const slug of TOPIC_SLUGS) {
+      const languages: Record<string, string> = {
+        bg: `${baseUrl}/bg/${slug}`,
+        en: `${baseUrl}/en/${slug}`,
+        zh: `${baseUrl}/zh/${slug}`,
+        'x-default': `${baseUrl}/bg/${slug}`,
+      };
+      entries.push({
+        url: `${baseUrl}/${locale}/${slug}`,
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: { languages },
       });
     }
   }

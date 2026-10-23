@@ -1,0 +1,160 @@
+import Header from './Header';
+import Footer from './Footer';
+import { getTopic, type TopicContent, type TopicLocale } from '@/lib/topics';
+import { buildTopicLd, BASE_URL } from '@/lib/site';
+
+interface TopicPageProps {
+  slug: string;
+  topic: TopicContent;
+  locale: TopicLocale;
+}
+
+export default function TopicPage({ slug, topic, locale }: TopicPageProps) {
+  const ld = buildTopicLd(topic, locale, slug, topic.faq);
+  const homeUrl = `${BASE_URL}/${locale}`;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+      />
+      <Header />
+      <main>
+        {/* Breadcrumb + hero */}
+        <section
+          className="section-padding pt-28 pb-10"
+          style={{ background: 'var(--bg-secondary)' }}
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <nav
+              className="text-sm mb-6"
+              style={{ color: 'var(--text-muted)' }}
+              aria-label="Breadcrumb"
+            >
+              <a href={homeUrl} className="hover:underline" style={{ color: 'var(--accent)' }}>
+                {locale === 'bg' ? 'Начало' : locale === 'en' ? 'Home' : '首页'}
+              </a>
+              <span className="mx-2">›</span>
+              <span>{topic.title}</span>
+            </nav>
+            <h1
+              className="font-display text-4xl sm:text-5xl font-semibold leading-tight"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {topic.title}
+            </h1>
+            <p
+              className="mt-5 text-lg leading-relaxed max-w-3xl"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {topic.intro}
+            </p>
+          </div>
+        </section>
+
+        {/* Sections */}
+        <section className="section-padding" style={{ background: 'var(--bg-primary)' }}>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
+            {topic.sections.map((section) => (
+              <article key={section.id} id={section.id}>
+                <h2
+                  className="font-display text-2xl sm:text-3xl font-semibold mb-4"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {section.heading}
+                </h2>
+                <div
+                  className="text-lg leading-relaxed"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <p>{section.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        {topic.faq.length > 0 && (
+          <section className="section-padding" style={{ background: 'var(--bg-secondary)' }}>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+              <h2
+                className="font-display text-3xl sm:text-4xl font-semibold mb-6 text-center"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {locale === 'bg' ? 'Често задавани въпроси' : locale === 'en' ? 'Frequently Asked Questions' : '常见问题'}
+              </h2>
+              <div className="w-12 h-0.5 mb-12 mx-auto" style={{ background: 'var(--accent)' }} />
+              <div className="space-y-6">
+                {topic.faq.map((item, index) => (
+                  <div
+                    key={index}
+                    className="p-6 rounded-xl border"
+                    style={{ background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
+                  >
+                    <h3
+                      className="font-display text-xl font-semibold mb-3 flex items-start gap-3"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      <span className="text-[var(--accent)] font-bold">Q:</span>
+                      {item.question}
+                    </h3>
+                    <div
+                      className="text-lg leading-relaxed flex items-start gap-3"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      <span className="text-[var(--accent)] font-bold">A:</span>
+                      <p>{item.answer}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Related topics (internal cross-linking) */}
+        {topic.related.length > 0 && (
+          <section className="section-padding" style={{ background: 'var(--bg-primary)' }}>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+              <h2
+                className="font-display text-2xl sm:text-3xl font-semibold mb-8"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {locale === 'bg'
+                  ? 'Свързани теми'
+                  : locale === 'en'
+                    ? 'Related topics'
+                    : '相关主题'}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {topic.related
+                  .filter((r) => getTopic(r, locale))
+                  .map((r) => {
+                    const rel = getTopic(r, locale)!;
+                    return (
+                      <a
+                        key={r}
+                        href={`/${locale}/${r}`}
+                        className="block p-5 rounded-xl border transition-colors hover:border-[var(--accent)]"
+                        style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+                      >
+                        <span
+                          className="font-display text-lg font-semibold"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
+                          {rel.title}
+                        </span>
+                      </a>
+                    );
+                  })}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}
