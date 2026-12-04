@@ -446,7 +446,7 @@ export const topicsEn: Record<string, TopicContent> = {
         id: 'location',
         heading: 'Location',
         body:
-          'The monument is in central Sofia, near the Alexander Nevsky Cathedral. Check its current location before visiting.',
+          'The monument stands beside Saint Sofia Basilica on Oborishte Street, a short walk from Alexander Nevsky Cathedral.',
       },
       {
         id: 'symbol',
@@ -500,7 +500,7 @@ export const topicsEn: Record<string, TopicContent> = {
     faq: [
       { question: 'Why was the cathedral built?', answer: 'As a thanksgiving church for those who fell in the Russo-Turkish War and in memory of the Liberation.' },
       { question: 'How far from the Russian Monument?', answer: 'About a 20–25 minute walk north, in central Sofia.' },
-      { question: 'Is there an entrance fee?', answer: 'The church itself is free to visit; separate exhibitions and the bell tower may charge.' },
+      { question: 'Is there an entrance fee?', answer: 'The cathedral is free to visit. The Museum of Christian Art in the crypt sells separate tickets.' },
     ],
     related: ['nearby/saint-sofia-church', 'nearby/saint-george-rotunda', 'routes/historic-churches', 'nearby/unknown-soldier-monument'],
   },
@@ -638,13 +638,13 @@ export const topicsEn: Record<string, TopicContent> = {
         id: 'entry',
         heading: 'Entrance',
         body:
-          'Some sectors are open and free; others are part of museum exhibitions. Check current hours and tickets in advance.',
+          'Start in the free public area below Independence Square. Continue to the ticketed archaeological exhibition on Maria Luiza Boulevard for the excavated objects.',
       },
     ],
     faq: [
       { question: 'What is Ancient Serdica?', answer: 'The Roman city upon whose remains Sofia was built.' },
       { question: 'Where are the remains visible?', answer: 'In the central area — around Independence Square and Serdike metro station.' },
-      { question: 'Is there an entrance fee?', answer: 'Open sectors are free; museum parts may require a ticket.' },
+      { question: 'Is there an entrance fee?', answer: 'The public passage below Independence Square is free. The archaeological exhibition requires a ticket.' },
     ],
     related: ['nearby/saint-george-rotunda', 'routes/roman-sofia', 'nearby/archaeological-museum', 'nearby/sofia-history-museum'],
   },
@@ -668,7 +668,7 @@ export const topicsEn: Record<string, TopicContent> = {
         id: 'branches',
         heading: 'Branches',
         body:
-          'The institution has several branches in the city, each with a different focus. Check which are open during your visit.',
+          'The museum has several branches with different collections. For the permanent city history exhibition, go to the former bathhouse at 1 Banski Square.',
       },
       {
         id: 'visit',

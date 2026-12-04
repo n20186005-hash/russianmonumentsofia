@@ -446,7 +446,7 @@ export const topicsZh: Record<string, TopicContent> = {
         id: 'location',
         heading: '位置',
         body:
-          '纪念碑位于索非亚中心，靠近亚历山大大教堂。参观前请核对当前位置。',
+          '纪念碑在奥博里什泰街的圣索菲亚大教堂旁，离亚历山大·涅夫斯基大教堂只有一小段步行路程。',
       },
       {
         id: 'symbol',
@@ -500,7 +500,7 @@ export const topicsZh: Record<string, TopicContent> = {
     faq: [
       { question: '为何建造大教堂？', answer: '作为对俄土战争阵亡者及解放的感恩之堂。' },
       { question: '离俄罗斯纪念碑多远？', answer: '向北步行约20–25分钟，位于索非亚中心。' },
-      { question: '要门票吗？', answer: '教堂本身免费；部分特展与钟楼可能收费。' },
+      { question: '要门票吗？', answer: '大教堂免费参观。地下室的基督教艺术博物馆另行售票。' },
     ],
     related: ['nearby/saint-sofia-church', 'nearby/saint-george-rotunda', 'routes/historic-churches', 'nearby/unknown-soldier-monument'],
   },
@@ -638,13 +638,13 @@ export const topicsZh: Record<string, TopicContent> = {
         id: 'entry',
         heading: '入口',
         body:
-          '部分区段为露天免费，其他属博物馆展览。请提前核对当前开放时间与门票。',
+          '先走独立广场下方的免费遗址区，再到玛丽亚·路易莎大道售票展厅看出土文物。',
       },
     ],
     faq: [
       { question: '什么是古代塞尔迪卡？', answer: '罗马城市，索非亚即建在其遗迹之上。' },
       { question: '遗迹在哪里可见？', answer: '中心区——独立广场与塞尔迪卡地铁站一带。' },
-      { question: '要门票吗？', answer: '露天区段免费；博物馆部分可能需购票。' },
+      { question: '要门票吗？', answer: '独立广场下方的公共通道免费，考古展厅须购票。' },
     ],
     related: ['nearby/saint-george-rotunda', 'routes/roman-sofia', 'nearby/archaeological-museum', 'nearby/sofia-history-museum'],
   },
@@ -668,7 +668,7 @@ export const topicsZh: Record<string, TopicContent> = {
         id: 'branches',
         heading: '分馆',
         body:
-          '该机构在城市设有数个分馆，各有侧重。参观前请确认哪些开放。',
+          '博物馆在城内有几处分馆，各自展出不同主题。想看城市历史常设展，请到班斯基广场 1 号的旧矿泉浴场。',
       },
       {
         id: 'visit',

@@ -158,3 +158,66 @@ export const sofiaWalks: Record<string, LocalizedNotes> = {
     ['从商务园地铁站出来后，另安排地面交通到钟之公园入口。', '从中心纪念塔起步，绕各国的钟走一圈，对照铭文。', '从外围步道拍横幅，以赠钟作前景、纪念塔作背景。', '带孩子时可以先选几个国家，再一起在钟上找出它们的名字。'],
   ],
 };
+
+export const establishedSofiaWalks: Record<string, LocalizedNotes> = {
+  'tsar-liberator-monument': [
+    ['От метростанция „СУ“ тръгнете на запад по „Цар Освободител“ до Народното събрание.', 'Огледайте конната фигура и релефите от тротоара и завийте към катедралата „Александър Невски“.', 'Погледнете към паметника от края на площада за общ кадър с конника и постамента.', 'Използвайте пешеходните пресичания около булеварда.'],
+    ['From Sofia University metro, walk west along Tsar Osvoboditel Boulevard to Parliament.', 'See the equestrian figure and reliefs from the pavement, then turn toward Alexander Nevsky Cathedral.', 'Use the edge of the square to fit the rider and pedestal in the same shot.', 'Use the marked crossings around the boulevard.'],
+    ['从索菲亚大学站沿沙皇解放者大道向西走到国民议会广场。', '在人行道看骑马像和基座浮雕，再转往亚历山大·涅夫斯基大教堂。', '从广场边缘取景，把骑马像和基座一起拍完整。', '沿大道走时使用标明的过街点。'],
+  ],
+  'doctors-monument': [
+    ['От „СУ“ минете по ул. „Шипка“ към Докторската градина.', 'Влезте по парковата алея, обиколете пирамидата и излезте към бул. „Янко Сакъзов“.', 'Снимайте каменните блокове косо, за да се четат имената и да се вижда формата на пирамидата.', 'Отделете време за имената от различните страни на паметника.'],
+    ['From Sofia University metro, take Shipka Street toward the Doctors’ Garden.', 'Take the garden path, circle the pyramid and leave toward Yanko Sakazov Boulevard.', 'Frame the stone blocks at an angle so the inscriptions and pyramid profile are both visible.', 'Read the names on more than one side of the monument.'],
+    ['从索菲亚大学站沿希普卡街走到医生花园。', '沿园路绕石砌金字塔走一圈，再从扬科·萨克佐夫大道方向离开。', '斜拍石块，让姓名铭文和金字塔轮廓都可见。', '纪念碑几侧都可看铭文，留时间绕一圈。'],
+  ],
+  'unknown-soldier-monument': [
+    ['От „СУ“ се насочете към ул. „Оборище“ и базиликата „Св. София“.', 'Спрете при вечния огън и бронзовия лъв, после заобиколете към катедралния площад.', 'Снимайте лъва отстрани, с тухлената стена на базиликата на заден план.', 'При церемония спазвайте огражденията и оставете свободен подход за участниците.'],
+    ['From Sofia University metro, head toward Oborishte Street and Saint Sofia Basilica.', 'Pause at the eternal flame and bronze lion, then walk around to the cathedral square.', 'Photograph the lion from the side with the basilica’s brick wall behind it.', 'During ceremonies, respect barriers and keep the approach clear for participants.'],
+    ['从索菲亚大学站朝奥博里什泰街和圣索菲亚教堂走。', '在长明火和青铜狮旁停留，再绕到大教堂广场。', '从侧面拍青铜狮，以圣索菲亚教堂的砖墙为背景。', '遇到纪念仪式时遵照围栏与现场安排，给参与者留出通道。'],
+  ],
+  'alexander-nevsky-cathedral': [
+    ['От „СУ“ преминете покрай Народното събрание към катедралния площад.', 'Обиколете фасадата, посетете наоса и оставете отделно време за музея в криптата.', 'От срещуположния край на площада вземете широк кадър, който побира куполите и камбанарията.', 'Ако искате и криптата, планирайте музея в неговото работно време.'],
+    ['From Sofia University metro, pass Parliament and approach the cathedral square.', 'Circle the exterior, step into the nave and allow separate time for the crypt museum.', 'Use a wide view from across the square to fit the domes and bell tower.', 'If you want to visit the crypt, plan that stop around the museum’s own hours.'],
+    ['从索菲亚大学站经过国民议会，走向大教堂广场。', '先绕看立面，再进入中殿；地下艺术馆另留参观时间。', '到广场对面用广角拍全景，把穹顶和钟楼都收进去。', '想看地下艺术馆时，按博物馆自己的开放时段另作安排。'],
+  ],
+  'saint-sofia-church': [
+    ['От „СУ“ преминете към пл. „Александър Невски“, после към ул. „Париж“.', 'Сравнете тухлената базилика с катедралата и предвидете отделно слизане в археологическото ниво.', 'Снимайте от ул. „Оборище“, за да покажете стъпаловидните обеми на тухлената базилика.', 'За подземното ниво си оставете време за стъпалата и отделния вход.'],
+    ['From Sofia University metro, cross toward Alexander Nevsky Square and Paris Street.', 'Compare the brick basilica with the cathedral and make a separate stop at the archaeological level.', 'From Oborishte Street, frame the stepped forms of the brick basilica.', 'Allow time for the stairs and separate entrance at the underground exhibition.'],
+    ['从索菲亚大学站走向亚历山大·涅夫斯基广场，再转进巴黎街。', '先看砖砌教堂与旁边大教堂的外观对比，再安排地下考古展。', '从奥博里什泰街拍，取进砖砌堂体高低相接的层次。', '地下展区要走楼梯并另入口，安排行程时多留一点时间。'],
+  ],
+  'saint-george-rotunda': [
+    ['От Сердика излезте към бул. „Дондуков“ и намерете прохода към вътрешния двор.', 'Огледайте ротондата и откритите антични зидове, после се върнете към пл. „Независимост“.', 'Снимайте от края на двора с ниските римски зидове в предния план.', 'Търсете прохода към двора, защото ротондата остава скрита зад уличните фасади.'],
+    ['From Serdika, exit toward Dondukov Boulevard and find the passage into the inner courtyard.', 'See the rotunda and exposed Roman walls, then return toward Independence Square.', 'Shoot from the courtyard edge with the low Roman walls in the foreground.', 'Look for the courtyard passage, as the rotunda sits behind the street façades.'],
+    ['从塞尔迪卡站朝顿杜科夫大道走，找通往内院的过道。', '看圆形教堂和庭院里的罗马墙基，再回独立广场。', '从院子边缘取景，让低矮的罗马墙基作前景。', '教堂在沿街建筑背后，走到门牌附近留意通向内院的过道。'],
+  ],
+  'saint-nedelya-church': [
+    ['Излезте от Сердика към пл. „Света Неделя“ и огледайте фасадата от пешеходната част.', 'След храма тръгнете на юг по бул. „Витоша“ към Съдебната палата.', 'От края на площада снимайте купола и входната стълба в един вертикален кадър.', 'Посетете наоса между службите и оставете централната пътека свободна.'],
+    ['Leave Serdika toward Sveta Nedelya Square and approach the façade from the pedestrian area.', 'After the church, head south along Vitosha Boulevard toward the Palace of Justice.', 'From the edge of the square, use a vertical frame for the dome and entrance stairs.', 'Visit the nave between services and keep the central aisle clear.'],
+    ['从塞尔迪卡站走向圣内德利娅广场，在步行区看教堂立面。', '看完教堂，沿维托沙大道向南走到司法宫。', '从广场边用竖幅拍圆顶和入口台阶。', '选择礼拜间隙进堂，把中央通道留给来做礼拜的人。'],
+  ],
+  'ancient-serdica': [
+    ['От метростанция Сердика следвайте указанията към подлеза при пл. „Независимост“.', 'Започнете от свободната зона под Ларгото, после потърсете входа на археологическата експозиция по „Мария Луиза“.', 'Снимайте по протежение на останките от римската улица, за да се види нейната посока.', 'Разделете времето между свободния проход и билетната експозиция.'],
+    ['From Serdika station, follow signs for the underpass at Independence Square.', 'Start in the free Largo area, then find the exhibition entrance along Maria Luiza Boulevard.', 'Photograph along the Roman street remains to show their direction through the complex.', 'Set aside separate time for the public passage and ticketed exhibition.'],
+    ['从塞尔迪卡站按指示进入独立广场地下通道。', '先走广场下方的免费区，再找玛丽亚·路易莎大道上的考古展入口。', '顺着罗马街道遗迹的方向拍，突出石铺路的延伸感。', '公共通道和售票展区分开，想细看出土文物就给展区另留时间。'],
+  ],
+  'sofia-history-museum': [
+    ['От Сердика вървете към джамията „Баня Баши“ и завийте към пл. „Бански“ 1.', 'Влезте в бившата минерална баня и след залите се върнете на площада.', 'От средата на площада кадрирайте арките и керамичните пояси на бившата баня.', 'Започнете от постоянната експозиция, ако искате общ поглед върху историята на София.'],
+    ['From Serdika, walk toward Banya Bashi Mosque and turn into 1 Banski Square.', 'Enter the former bathhouse and return to the square after the galleries.', 'From the middle of the square, frame the arches and ceramic bands of the bathhouse.', 'Start with the permanent galleries for an overview of Sofia’s history.'],
+    ['从塞尔迪卡站往巴尼亚巴希清真寺走，再转入班斯基广场 1 号。', '从旧浴场的馆门进入，看完展厅再回广场。', '站在广场中部拍旧浴场的拱窗和彩色陶砖。', '想先弄清索菲亚的城市历史，优先逛常设展。'],
+  ],
+  'archaeological-museum': [
+    ['От Сердика преминете към ул. „Съборна“ и входа на музея при №2.', 'Започнете от основната зала, после продължете към останките на Сердика като отделна спирка.', 'Снимайте от отсрещната страна на улицата, за да се четат куполите на бившата джамия.', 'За кратко посещение изберете една епоха и се задръжте при нейните находки.'],
+    ['From Serdika, walk to Saborna Street and enter at No. 2.', 'Start in the main hall and make the remains of Serdica a separate stop afterward.', 'Use the opposite pavement to frame the former mosque’s domes.', 'For a short visit, choose one period and spend time on its finds.'],
+    ['从塞尔迪卡站走到萨博尔纳街，博物馆入口在 2 号。', '先看主展厅，出馆后再另走一段看塞尔迪卡原址。', '从对侧人行道拍旧清真寺的圆顶群。', '时间短可挑一个时代细看，留意文物标签上的出土地。'],
+  ],
+  'palace-of-justice': [
+    ['От Сердика минете покрай „Света Неделя“ към бул. „Витоша“ 2.', 'Спрете пред лъвовете и продължете по пешеходната част на булеварда.', 'От срещуположната страна на пешеходната зона кадрирайте стълбището и колоните.', 'Планирайте спирка за фасадата и не пречете на служебния вход.'],
+    ['From Serdika, pass St Nedelya Church for 2 Vitosha Boulevard.', 'Pause by the lions, then continue down the pedestrian stretch of the boulevard.', 'From across the pedestrian area, frame the front steps and columns together.', 'Plan an exterior stop and keep the working courthouse entrance clear.'],
+    ['从塞尔迪卡站经过圣内德利娅教堂，走到维托沙大道 2 号。', '在石狮前停一下，再沿步行段继续逛。', '从步行区另一侧拍，把台阶和柱廊放进同一画面。', '安排看建筑外观即可，留出司法宫办公入口。'],
+  ],
+  'five-corners': [
+    ['От „НДК“ вървете на запад към кръстовището на „Христо Ботев“ и „Скобелев“.', 'Останете на тротоара, проследете улиците и продължете по „Скобелев“ към Руския паметник.', 'Снимайте косо от уличния ъгъл, за да се виждат пресичането и трамвайните линии.', 'Спрете встрани от спирките и оставете място за пешеходци.'],
+    ['From NDK metro, head west to the Hristo Botev and Skobelev junction.', 'Trace the streets from the pavement, then follow Skobelev toward the Russian Monument.', 'Shoot diagonally from a street corner to show the junction and tram tracks.', 'Pause away from the stops and leave room for people passing.'],
+    ['从国家文化宫地铁站向西走到赫里斯托·博特夫大道与斯科别列夫大道的路口。', '在人行道辨认各条道路，再沿斯科别列夫大道走往俄罗斯纪念碑。', '从街角斜拍，构图同时带进交叉口和电车轨道。', '停下来观察时避开站台人流，给路过的行人留出空间。'],
+  ],
+};

@@ -1,5 +1,6 @@
 import { sofiaPlaces, sofiaPlaceContext, sofiaPlaceHistory } from '@/data/sofia-places';
-import { sofiaWalks } from '@/data/sofia-walks';
+import { sofiaAdmission } from '@/data/sofia-admission';
+import { establishedSofiaWalks, sofiaWalks } from '@/data/sofia-walks';
 import photos from '@/data/sofia-photos.json';
 import type { TopicContent, TopicLocale } from './topics';
 
@@ -16,6 +17,14 @@ type VisitInfo = {
   about?: { heading: string; history: string; stewardship: string };
   walk?: { heading: string; steps: readonly string[] };
   access: string;
+  hours: string;
+  admission: string;
+  type: string;
+  station: string;
+  photoTip: string;
+  advice: string;
+  conduct: string;
+  lodging: string;
   transit: string;
   management?: string;
   listing?: string;
@@ -40,7 +49,48 @@ const existingPlaces: Record<string, [string, string, string, string?]> = {
 const sofiaMetropolis = ['Софийската света митрополия', 'the Sofia Orthodox Metropolis', '索菲亚东正教都主教区'] as const;
 const sofiaMunicipality = ['Столична община', 'Sofia Municipality', '索菲亚市政府'] as const;
 
+const categories: Record<string, readonly [string, string, string]> = {
+  temples: ['Религиозен обект', 'Religious site', '宗教建筑'],
+  museums: ['Музей или археологическа експозиция', 'Museum or archaeological exhibition', '博物馆或考古展区'],
+  'galleries-and-exhibition-halls': ['Художествена галерия', 'Art gallery', '美术馆'],
+  monuments: ['Паметник или мемориал', 'Monument or memorial', '纪念碑或纪念建筑'],
+  'green-sofia': ['Парк или градина', 'Park or garden', '公园或花园'],
+  architecture: ['Градска архитектура', 'Urban landmark', '城市建筑与街区地标'],
+};
+
+const lodgingByArea = {
+  centre: [
+    'За маршрут пеша из стария град търсете настаняване около Сердика. Оттам се стига пеша и до Централните хали, и до началото на бул. „Витоша“.',
+    'For a walking trip through the old centre, look around Serdika. The Central Market Hall and the start of Vitosha Boulevard are both within walking reach.',
+    '以步行为主可住在塞尔迪卡站一带，中央市场大厅与维托沙大道北端都可步行抵达。',
+  ],
+  university: [
+    'Районът на Софийския университет е удобна база за катедралния площад и галериите. При късно пристигане изберете място близо до вход на метрото.',
+    'The Sofia University area works well for the cathedral square and nearby galleries. For a late arrival, look close to a metro entrance.',
+    '主逛大教堂广场和附近展馆，可住索菲亚大学站一带。晚到时，选靠近地铁出口的住宿更省路。',
+  ],
+  south: [
+    'Изберете район около НДК или метростанция „Витоша“ за южните спирки. За Бояна планирайте наземна връзка или такси от мястото за настаняване.',
+    'Look around NDK or Vitosha metro station for the southern stops. For Boyana, plan a surface connection or taxi from your accommodation.',
+    '游览城南可住国家文化宫或维托沙站附近；去博亚纳区当天，从住处另安排地面公交或出租车。',
+  ],
+  east: [
+    'За източните квартали потърсете настаняване около „Театрална“ или „Орлов мост“. За „Камбаните“ планирайте отделна наземна връзка.',
+    'For the eastern districts, look around Teatralna or Eagles’ Bridge. Allow a separate surface connection if you are visiting the Bells.',
+    '走城东路线可选剧院站或鹰桥附近住宿。前往钟之公园时，把地面交通单独算进行程。',
+  ],
+  west: [
+    'Ако съчетавате западната част на София със стария град, изберете настаняване близо до станция по западния участък на метрото.',
+    'If you plan to visit western Sofia and the old centre, stay near a station on the western metro corridor.',
+    '想兼顾城西和老城，可住在西向地铁沿线车站附近，进城和回住处都方便。',
+  ],
+} as const;
+
 const operators: Record<string, readonly [string, string, string]> = {
+  'alexander-nevsky-cathedral': ['Светият синод на Българската православна църква', 'the Holy Synod of the Bulgarian Orthodox Church', '保加利亚东正教会圣主教公会'],
+  'saint-george-rotunda': sofiaMetropolis,
+  'saint-nedelya-church': sofiaMetropolis,
+  'ancient-serdica': ['Регионалният исторически музей – София', 'the Regional History Museum – Sofia', '索菲亚地区历史博物馆'],
   'banya-bashi-mosque': ['Мюсюлманското изповедание в България', 'the Muslim Denomination in Bulgaria', '保加利亚穆斯林宗教组织'],
   'sofia-synagogue': ['Централният израилтянски духовен съвет', 'the Central Israelite Spiritual Council', '中央犹太宗教事务委员会'],
   'catholic-cathedral-st-joseph': ['братята капуцини в Софийско-Пловдивската епархия', 'the Capuchin friars of the Diocese of Sofia and Plovdiv', '索菲亚暨普罗夫迪夫教区的嘉布遣会修士'],
@@ -126,7 +176,12 @@ const photoMap: Record<string, { path: string; source: string }> = photos;
 const bySlug = new Map(sofiaPlaces.map(place => [place[0], place]));
 export const nearbySlugs = [...Object.keys(existingPlaces), ...bySlug.keys()].map(slug => 'nearby/' + slug);
 
-const lastLeg = new Set(['boyana-church', 'national-history-museum', 'bells-park']);
+const visitorConduct = {
+  worship: ['При служба стойте встрани от централната пътека. За снимки вътре следвайте указанията на входа.', 'During a service, stay clear of the central aisle. Follow the entrance signs for indoor photography.', '礼拜进行时避开中间通道。室内拍摄请按入口标示。'],
+  exhibition: ['Вижте часа на последния вход, преди да оставите музея за края на деня. При снимки във витрините следвайте правилата на залата.', 'Check last admission before leaving the museum until late in the day. Follow the gallery’s rules for photographing displays.', '把室内展安排到傍晚前，先看最晚入场时间；拍展品时按展厅规定。'],
+  park: ['Оставете алеята свободна, когато снимате. След дъжд изберете настиланите пътеки за по-лесно връщане.', 'Keep the path clear when stopping for photos. After rain, use surfaced paths for the return walk.', '停下拍照时给步道留出通行空间。雨后折返优先走有铺装的园路。'],
+  street: ['За общ кадър използвайте пешеходната зона, а за подробности приближете с фотоапарата. При церемонии следвайте временните ограждения.', 'Use the pedestrian area for a wide view and zoom for details. During ceremonies, follow temporary barriers.', '拍全景站在步行区，细节可拉近镜头。遇纪念活动时按临时围栏通行。'],
+} as const;
 
 export function getVisitInfo(path: string, locale: TopicLocale): VisitInfo | undefined {
   if (!path.startsWith('nearby/')) return;
@@ -138,15 +193,29 @@ export function getVisitInfo(path: string, locale: TopicLocale): VisitInfo | und
   const station = stationAt(stop!, locale);
   const i = indexOf(locale);
   const outside = kind === 'monuments' || (!kind && slug !== 'palace-of-justice') || (kind === 'green-sofia' && slug !== 'university-botanical-garden');
-  const transit = [
-    `От Руския паметник проверете връзката до метростанция „${station}“. ${lastLeg.has(slug) ? 'Планирайте наземен транспорт за последната отсечка.' : 'Продължете към адреса по пешеходния маршрут на картата.'}`,
-    `From the Russian Monument, check the connection to ${station} metro station. ${lastLeg.has(slug) ? 'Plan a surface transit connection for the final leg.' : 'Follow the walking directions to the address.'}`,
-    `从俄罗斯纪念碑出发，先查到${station}地铁站的连接。${lastLeg.has(slug) ? '最后一段另安排地面公交或出租车。' : '出站后按地图步行路线到入口。'}`,
-  ][i];
-  const notes = sofiaWalks[slug]?.[i];
+  const notes = (sofiaWalks[slug] ?? establishedSofiaWalks[slug])[i];
+  const schedule = sofiaAdmission[slug];
+  const category = kind ?? (slug === 'five-corners' || slug === 'palace-of-justice' ? 'architecture' : 'monuments');
+  const area = stop === 'Vitosha' || stop === 'European Union' || stop === 'National Palace of Culture' ? 'south'
+    : stop === 'Business Park' || stop === 'Teatralna' ? 'east'
+      : stop === 'Zapaden Park' || stop === 'Opalchenska' ? 'west'
+        : stop === 'Sofia University' ? 'university' : 'centre';
+  const exterior = outside || slug === 'palace-of-justice';
+  const hours = schedule?.hours[i] ?? (exterior
+    ? ['Разгледайте от обществената алея или тротоара по светло.', 'Use the public path or pavement in daylight.', '白天可从公共步道或人行道游览。'][i]
+    : kind === 'temples'
+      ? ['За посещение отвътре изберете време извън богослужение и ползвайте контактите на храма.', 'For an interior visit, choose a time between services and use the congregation’s visitor contact.', '想入内请避开礼拜时段，可先通过场所公布的联系方式询问。'][i]
+      : ['Планирайте според обявения график на експозицията.', 'Plan around the exhibition’s published schedule.', '按展馆公布的当日展览时段安排到馆。'][i]);
+  const admission = schedule?.tickets[i] ?? (exterior
+    ? ['Свободен достъп до обществената зона.', 'Free access to the public viewing area.', '公共观赏区域免费。'][i]
+    : kind === 'temples'
+      ? ['Външният оглед е свободен. За посещение отвътре следвайте правилата на входа.', 'The exterior is free to view. Follow the admission arrangements at the entrance for an interior visit.', '外观可免费观赏，入内按场所入口的参观安排。'][i]
+      : ['За експозицията се купува билет на входа.', 'Admission to the exhibition is ticketed.', '参观展厅需购票。'][i]);
   const operator = operators[slug]?.[i];
   const registry = monumentRecords[slug];
-  const stewardship = operator
+  const stewardship = slug === 'saint-sofia-church'
+    ? ['Храмът е към Софийската света митрополия. Подземната експозиция се обслужва от Регионалния исторически музей – София.', 'The church belongs to the Sofia Orthodox Metropolis. The Regional History Museum – Sofia operates the underground exhibition.', '地面教堂属于索菲亚东正教都主教区，地下考古展由索菲亚地区历史博物馆运营。'][i]
+    : operator
     ? [`За обекта отговаря ${operator}.`, `The site is overseen by ${operator}.`, `这里由${operator}负责管理或维护。`][i]
     : registry
       ? ['Паметникът е част от публичната скулптура на София. Регионалният исторически музей – София поддържа общинския регистър на паметниците.', 'This public sculpture is part of Sofia’s municipal collection of monument records, maintained by the Regional History Museum – Sofia.', '这座公共雕塑的市政纪念碑资料由索菲亚地区历史博物馆维护。'][i]
@@ -160,15 +229,25 @@ export function getVisitInfo(path: string, locale: TopicLocale): VisitInfo | und
       heading: [`За ${place[1][i]}`, `About ${place[1][i]}`, `关于${place[1][i]}`][i],
       history: sofiaPlaceContext[slug][i],
       stewardship,
+    } : (operator || slug === 'saint-sofia-church') ? {
+      heading: ['За обекта', 'About the site', '关于景点'][i],
+      history: '',
+      stewardship,
     } : undefined,
-    walk: notes ? { heading: ['Пешеходен маршрут', 'Walking route', '步行路线'][i], steps: notes.slice(0, 2) } : undefined,
-    transit: notes?.[0] ?? transit,
-    access: slug === 'national-military-history-museum'
-      ? ['Сряда–неделя 10:00–18:00, билети до 17:00. Стандартният билет за възрастни е 5,11 €.', 'Wednesday–Sunday, 10:00–18:00. Ticket sales end at 17:00. Standard adult admission is €5.11.', '周三至周日 10:00–18:00，17:00 停止售票。成人标准票 5.11 欧元。'][i]
-      : outside
-      ? ['Открита спирка по маршрута, без билет за разглеждане отвън.', 'An outdoor stop with no ticket for viewing from the public approach.', '从公共步道或街边观看，无需购票。'][i]
-      : ['Проверете приемното време и условията за вход преди посещение.', 'Check visitor hours and admission before setting out.', '出发前查看当天开放时段与入场方式。'][i],
-    listing: visitorSites[slug] ?? registry ?? 'https://www.visitsofia.bg/en/cityinfrastructure/what-to-see/' + (kind ?? 'architecture'),
+    walk: { heading: ['Пешеходен маршрут', 'Walking route', '步行路线'][i], steps: notes.slice(0, 2) },
+    photoTip: notes[2],
+    advice: notes[3],
+    conduct: visitorConduct[kind === 'temples' ? 'worship'
+      : kind === 'museums' || kind === 'galleries-and-exhibition-halls' ? 'exhibition'
+        : kind === 'green-sofia' ? 'park' : 'street'][i],
+    transit: notes[0],
+    hours,
+    admission,
+    access: hours + ' ' + admission,
+    type: categories[category][i],
+    station,
+    lodging: lodgingByArea[area][i],
+    listing: schedule?.url ?? visitorSites[slug] ?? registry ?? 'https://www.visitsofia.bg/en/cityinfrastructure/what-to-see/' + category,
     management: operator,
     photo: photoMap[slug],
   };
