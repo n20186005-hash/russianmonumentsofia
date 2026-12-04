@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     });
 
-    // Topic / guide pages (40 per content language)
+    // Topic and guide pages
     for (const slug of TOPIC_SLUGS) {
       const languages: Record<string, string> = {
         bg: `${baseUrl}/bg/${slug}`,

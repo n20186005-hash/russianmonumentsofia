@@ -1,3 +1,4 @@
+import { getVisitInfo, nearbyLabels } from '@/lib/nearby';
 import Header from './Header';
 import Footer from './Footer';
 import { getTopic, type TopicContent, type TopicLocale } from '@/lib/topics';
@@ -10,6 +11,9 @@ interface TopicPageProps {
 }
 
 export default function TopicPage({ slug, topic, locale }: TopicPageProps) {
+  const visit = getVisitInfo(slug, locale);
+  const labels = nearbyLabels[locale];
+  const directionsLabel = { bg: 'Маршрут до', en: 'Directions to', zh: '导航到' }[locale];
   const ld = buildTopicLd(topic, locale, slug, topic.faq);
   const homeUrl = `${BASE_URL}/${locale}`;
 
@@ -36,6 +40,7 @@ export default function TopicPage({ slug, topic, locale }: TopicPageProps) {
                 {locale === 'bg' ? 'Начало' : locale === 'en' ? 'Home' : '首页'}
               </a>
               <span className="mx-2">›</span>
+              {visit && <><a className="hover:underline" href={`/${locale}/nearby`}>{labels.directory}</a><span className="mx-2">›</span></>}
               <span>{topic.title}</span>
             </nav>
             <h1
@@ -53,8 +58,56 @@ export default function TopicPage({ slug, topic, locale }: TopicPageProps) {
           </div>
         </section>
 
+        {visit?.about && (
+          <section className="section-padding" aria-labelledby="about-heading" style={{ background: 'var(--bg-primary)' }}>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+              <h2 id="about-heading" className="font-display text-2xl sm:text-3xl font-semibold mb-4">{visit.about.heading}</h2>
+              <div className="space-y-3 text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <p>{visit.about.stewardship}</p>
+                <p>{visit.about.history}</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {visit && (
+          <section className="section-padding" style={{ background: 'var(--bg-primary)' }}>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold mb-4">{labels.info}</h2>
+              <dl className="space-y-4" style={{ color: 'var(--text-secondary)' }}>
+                <div><dt className="font-semibold">{labels.address}</dt><dd lang="bg">{visit.address}</dd></div>
+                {!visit.about && visit.management && <div><dt className="font-semibold">{labels.management}</dt><dd>{visit.management}</dd></div>}
+                <div><dt className="font-semibold">{labels.access}</dt><dd>{visit.access}</dd></div>
+                <div><dt className="font-semibold">{labels.transport}</dt><dd>{visit.transit}</dd></div>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2" style={{ color: 'var(--accent)' }}>
+                <a className="underline" href={visit.directions}>{directionsLabel} {topic.title}</a>
+                <a className="underline" href={visit.map}>{locale === 'bg' ? 'Вижте на картата' : locale === 'en' ? 'View on map' : '在地图上查看'}</a>
+                <a className="underline" href={visit.map}>{labels.reviews}</a>
+                <a className="underline" href={visit.listing}>{labels.listing}</a>
+              </div>
+              {visit.walk && (
+                <div className="mt-8">
+                  <h2 className="font-display text-2xl font-semibold mb-3">{visit.walk.heading}</h2>
+                  <ol className="list-decimal pl-6 space-y-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {visit.walk.steps.map(step => <li key={step}>{step}</li>)}
+                  </ol>
+                </div>
+              )}
+              {visit.photo && (
+                <figure className="mt-7">
+                  {/* Local documentary photo with no cropping. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={visit.photo.path} alt={topic.title} loading="lazy" className="rounded-xl w-auto max-w-full max-h-[32rem]" />
+                  <figcaption className="mt-2 text-sm"><a className="underline" href={visit.photo.source}>{labels.photo}</a></figcaption>
+                </figure>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Sections */}
-        <section className="section-padding" style={{ background: 'var(--bg-primary)' }}>
+        {topic.sections.length > 0 && <section className="section-padding" style={{ background: 'var(--bg-primary)' }}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
             {topic.sections.map((section) => (
               <article key={section.id} id={section.id}>
@@ -73,7 +126,7 @@ export default function TopicPage({ slug, topic, locale }: TopicPageProps) {
               </article>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* FAQ */}
         {topic.faq.length > 0 && (

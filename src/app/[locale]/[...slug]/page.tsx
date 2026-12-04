@@ -10,6 +10,7 @@ import {
   type TopicLocale,
 } from '@/lib/topics';
 import { BASE_URL, HTML_LANG, OG_LOCALE } from '@/lib/site';
+import { getVisitInfo } from '@/lib/nearby';
 import TopicPage from '@/components/TopicPage';
 
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ export function generateStaticParams() {
   return params;
 }
 
-// Unknown topic paths must 404 (only the 40 registered slugs exist).
+// Unknown topic paths must 404.
 export const dynamicParams = false;
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export async function generateMetadata({
   const topic = getTopic(slugStr, locale as TopicLocale);
   if (!topic) return {};
 
+  const photo = getVisitInfo(slugStr, locale as TopicLocale)?.photo;
   const url = `${BASE_URL}/${locale}/${slugStr}`;
 
   return {
@@ -51,7 +53,7 @@ export async function generateMetadata({
       siteName: 'The Russian Monument in Sofia – Visitor Guide',
       locale: OG_LOCALE[locale] || 'en_US',
       type: 'article',
-      images: [{ url: `${BASE_URL}/gallery/russian-monument-sofia-1.jpg`, width: 1200, height: 630 }],
+      images: photo ? [{ url: BASE_URL + photo.path, alt: topic.title }] : slugStr.startsWith('nearby') ? [] : [{ url: `${BASE_URL}/gallery/russian-monument-sofia-1.jpg`, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',

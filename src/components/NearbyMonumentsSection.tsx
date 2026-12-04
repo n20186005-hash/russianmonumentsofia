@@ -1,8 +1,9 @@
 'use client';
 
-import { useTranslations, useMessages } from 'next-intl';
+import { useTranslations, useMessages, useLocale } from 'next-intl';
 
-export default function NearbyMonumentsSection() {
+export default function NearbyMonumentsSection({ highlights }: { highlights: { href: string; title: string }[] }) {
+  const locale = useLocale();
   const t = useTranslations('nearbyMonuments');
   const messages = useMessages() as any;
   const items = (messages?.nearbyMonuments?.items || []) as Array<{
@@ -51,6 +52,18 @@ export default function NearbyMonumentsSection() {
             </div>
           ))}
         </div>
+        <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+          {highlights.map(({ href, title }) => (
+            <li key={href}>
+              <a href={href} className="block rounded-xl border p-4 font-semibold hover:underline" style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-color)', color: 'var(--accent)' }}>
+                {title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a className="inline-block mt-7 font-semibold hover:underline" style={{ color: 'var(--accent)' }} href={`/${locale}/nearby`}>
+          {{ bg: 'Още забележителности в София', en: 'Explore more places in Sofia', zh: '查看更多索菲亚周边景点' }[locale]}
+        </a>
       </div>
     </section>
   );

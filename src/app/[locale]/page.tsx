@@ -18,6 +18,7 @@ import Reviews from '@/components/Reviews';
 import FAQSection from '@/components/FAQSection';
 import SourcesSection from '@/components/SourcesSection';
 import Footer from '@/components/Footer';
+import { getTopic, type TopicLocale } from '@/lib/topics';
 import { buildHomeLd } from '@/lib/site';
 
 export default async function HomePage({
@@ -29,6 +30,11 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   const messages = (await getMessages()) as any;
+  const nearbyHighlights = ['banya-bashi-mosque', 'sofia-city-garden', 'kvadrat-500'].map(slug => {
+    const path = `nearby/${slug}`;
+    const topic = getTopic(path, locale as TopicLocale);
+    return { href: `/${locale}/${path}`, title: topic?.title ?? slug };
+  });
   const homeLd = buildHomeLd(messages, locale);
 
   return (
@@ -51,7 +57,7 @@ export default async function HomePage({
         <DistrictSection />
         <StoriesSection />
         <RouteSection />
-        <NearbyMonumentsSection />
+        <NearbyMonumentsSection highlights={nearbyHighlights} />
         <Gallery />
         <Reviews />
         <FAQSection />

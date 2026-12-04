@@ -5,6 +5,7 @@ import { topicsBg } from '@/data/topics.bg';
 import { topicsEn } from '@/data/topics.en';
 import { topicsZh } from '@/data/topics.zh';
 import type { Locale } from '@/i18n/routing';
+import { getNearbyTopic, nearbySlugs } from './nearby';
 import { BASE_URL } from '@/lib/site';
 
 export type TopicLocale = 'bg' | 'en' | 'zh';
@@ -42,18 +43,18 @@ const REGISTRY: Record<TopicLocale, Record<string, TopicContent>> = {
 };
 
 // All topic slugs (path after locale), e.g. 'history', 'nearby/tsar-liberator-monument'.
-export const TOPIC_SLUGS: string[] = Object.keys(topicsBg);
+export const TOPIC_SLUGS: string[] = [...new Set([...Object.keys(topicsBg), 'nearby', ...nearbySlugs])];
 
 export function getTopic(slug: string, locale: TopicLocale): TopicContent | undefined {
-  return REGISTRY[locale]?.[slug];
+  return REGISTRY[locale]?.[slug] ?? getNearbyTopic(slug, locale);
 }
 
 export function topicExists(slug: string): boolean {
-  return Object.prototype.hasOwnProperty.call(topicsBg, slug);
+  return TOPIC_SLUGS.includes(slug);
 }
 
 export function topicTitle(slug: string, locale: TopicLocale): string | undefined {
-  return REGISTRY[locale]?.[slug]?.title;
+  return getTopic(slug, locale)?.title;
 }
 
 // hreflang alternates for a topic URL (x-default points to the Bulgarian version).
