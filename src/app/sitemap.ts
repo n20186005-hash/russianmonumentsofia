@@ -3,6 +3,8 @@ import { routing } from '@/i18n/routing';
 import { TOPIC_SLUGS } from '@/lib/topics';
 import { BASE_URL } from '@/lib/site';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BASE_URL;
   // Fixed build date to avoid drift between builds

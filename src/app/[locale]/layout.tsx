@@ -38,7 +38,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const messages = (await getMessages()) as any;
+  const messages = (await getMessages({ locale })) as any;
   const url = `${BASE_URL}/${locale}`;
 
   return {
